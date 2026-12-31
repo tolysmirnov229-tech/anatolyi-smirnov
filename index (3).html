@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Смирнов Анатолий — современные технологии</title>
+<meta name="description" content="Личный сайт Анатолия Смирнова: современные технологии, нейросети и практичные заметки. Новосибирск.">
+<style>
+  :root {
+    --bg: #0e1116;
+    --bg-soft: #161b23;
+    --card: #1c2330;
+    --text: #e8edf4;
+    --muted: #9aa7b8;
+    --accent: #4da3ff;
+    --accent-2: #7c6cff;
+    --line: #2a3342;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(14,17,22,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+  .brand { font-weight: 700; letter-spacing: .3px; color: var(--text); }
+  .brand span { color: var(--accent); }
+  nav ul { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; }
+  nav a {
+    display: block; padding: 8px 14px; border-radius: 10px;
+    color: var(--muted); font-size: 15px;
+  }
+  nav a:hover { color: var(--text); background: var(--bg-soft); text-decoration: none; }
+
+  .hero { padding: 72px 0 56px; }
+  .hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.2; margin-bottom: 14px; }
+  .hero h1 .accent {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 640px; }
+  .chips { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+    color: var(--muted); font-size: 14px; background: var(--bg-soft);
+  }
+  .btn {
+    display: inline-block; margin-top: 26px; padding: 12px 22px; border-radius: 12px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #fff; font-weight: 600;
+  }
+  .btn:hover { filter: brightness(1.1); text-decoration: none; }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin-bottom: 18px; }
+  h2 .num { color: var(--accent); font-size: 15px; vertical-align: middle; margin-right: 8px; }
+  p.lead { color: var(--muted); max-width: 720px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 26px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card .icon { font-size: 26px; margin-bottom: 10px; }
+
+  .list { margin-top: 20px; }
+  .list li { margin: 10px 0 10px 20px; color: var(--muted); }
+  .list li b { color: var(--text); }
+
+  .contacts .row {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 20px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .contacts .label { color: var(--muted); min-width: 150px; font-size: 14px; }
+  .contacts .value { font-size: 16px; font-weight: 600; }
+  .contacts .note { color: var(--muted); font-size: 13px; width: 100%; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg-soft);
+    color: var(--muted); font-size: 12px; margin-left: 8px;
+  }
+
+  footer { padding: 30px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .nav { flex-direction: column; gap: 8px; }
+    .hero { padding: 48px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap" style="padding-left:0;padding-right:0;">
+    <div class="brand">Смирнов <span>Анатолий</span></div>
+    <nav>
+      <ul>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#useful">Чем полезен</a></li>
+        <li><a href="#tech">Технологии</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Привет! Я <span class="accent">Анатолий Смирнов</span>.</h1>
+    <p>Разбираюсь в современных технологиях и нейросетях — и рассказываю о них простым языком. Новосибирск.</p>
+    <div class="chips">
+      <span class="chip">🤖 Нейросети</span>
+      <span class="chip">🌐 Современные технологии</span>
+      <span class="chip">✍️ Контент</span>
+      <span class="chip">📍 Новосибирск</span>
+    </div>
+    <a class="btn" href="#contacts">Связаться со мной</a>
+  </div>
+
+  <section id="about">
+    <h2><span class="num">01</span>Обо мне</h2>
+    <p class="lead">Меня зовут Анатолий Смирнов. Живу в Новосибирске, интересуюсь тем, как технологии меняют повседневную жизнь: нейросети, ИИ-агенты, новые сервисы и инструменты, которые реально упрощают дела.</p>
+    <ul class="list">
+      <li><b>Веду сообщество «Современные технологии»</b> во ВКонтакте — разбираю новости и инструменты, пишу посты простым языком.</li>
+      <li><b>Практикую нейросети в работе с контентом:</b> генерация текстов, картинок и видео, промптинг, ИИ-помощники.</li>
+      <li><b>Люблю понятные объяснения:</b> без сложных терминов — только то, что можно сразу применить.</li>
+    </ul>
+  </section>
+
+  <section id="useful">
+    <h2><span class="num">02</span>Чем могу быть полезен</h2>
+    <p class="lead">Со мной можно связаться, если нужен простой и практичный взгляд на технологии.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>Разобраться в нейросетях</h3>
+        <p>Что умеют современные ИИ-сервисы, с чего начать, как формулировать запросы и не потеряться в инструментах.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📝</div>
+        <h3>Контент и тексты</h3>
+        <p>Помощь с текстами для постов и социальных сетей: от идеи и структуры до готового черновика.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>Живой разговор</h3>
+        <p>Обсудить новости технологий, обменяться опытом и идеями — всегда открытым сообществом и личными сообщениями.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <h2><span class="num">03</span>О современных технологиях</h2>
+    <p class="lead">Эта тема — моя основная. Технологии перестали быть чем-то далёким: нейросети пишут тексты, рисуют картинки, снимают видео и помогают в учёбе и работе. Важно не бояться этого, а учиться пользоваться.</p>
+    <ul class="list">
+      <li><b>Нейросети и ИИ-агенты</b> — как они работают, где пригодятся и какие задачи уже решают сами.</li>
+      <li><b>ИИ в контенте</b> — генерация изображений, видео и музыки, объединение материала в готовый ролик.</li>
+      <li><b>Практичные сервисы</b> — только те инструменты, которые действительно экономят время.</li>
+    </ul>
+    <p class="lead" style="margin-top:18px;">Больше всего этого — в моём сообществе ВКонтакте:</p>
+    <div class="contacts">
+      <div class="row">
+        <span class="label">Сообщество</span>
+        <a class="value" href="https://vk.ru/club243806390" target="_blank" rel="noopener">«Современные технологии» — vk.ru/club243806390</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <h2><span class="num">04</span>Контакты</h2>
+    <p class="lead">Напишите мне — отвечу в сообщениях сообществ или на почту.</p>
+    <div class="contacts">
+      <div class="row">
+        <span class="label">Сообщество ВК</span>
+        <a class="value" href="https://vk.ru/club244286077" target="_blank" rel="noopener">Анатолий Смирнов — vk.ru/club244286077</a>
+      </div>
+      <div class="row">
+        <span class="label">Сообщество ВК</span>
+        <a class="value" href="https://vk.ru/club243806390" target="_blank" rel="noopener">Современные технологии — vk.ru/club243806390</a>
+      </div>
+      <div class="row">
+        <span class="label">Email</span>
+        <a class="value" href="mailto:tolysmirnov229@gmail.com">tolysmirnov229@gmail.com</a>
+      </div>
+      <div class="row">
+        <span class="label">Телефон <span class="badge">по запросу</span></span>
+        <span class="value">+7 9•• •••-••-••</span>
+        <span class="note">Номер выдаю по запросу — напишите на почту или в сообщения сообщества, и я с вами свяжусь.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Смирнов Анатолий · Новосибирск · <a href="https://vk.ru/club243806390">Сообщество «Современные технологии»</a></div>
+</footer>
+
+</body>
+</html>
